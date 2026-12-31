@@ -358,6 +358,18 @@
     .play-badge svg { width: 14px; height: 14px; }
     .play-badge:hover { background: #fff; color: #000; }
     @media (max-width: 560px) { .vd { padding: 10px; } .vd-head .acts .p-btn span.t { display: none; } }
+
+    /* Upwork-style project tiles: designed 4:3 cover, then title, text and actions */
+    @media (min-width: 821px) { .projects { grid-template-columns: repeat(2, 1fr); } }
+    .projects > .project, .projects > .project:last-child:nth-child(odd) { display: flex !important; flex-direction: column; grid-column: auto; }
+    .projects > .project:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 13px); justify-self: center; }
+    .projects .cover, .projects > .project:last-child:nth-child(odd) .cover { aspect-ratio: 4 / 3 !important; min-height: 0 !important; }
+    .projects .cover img { object-position: center; }
+    .projects .cover::after { background: linear-gradient(to top, rgba(3,3,5,.35), transparent 30%); }
+    .projects .p-body, .projects > .project:last-child:nth-child(odd) .p-body { padding: 24px 26px 26px !important; display: flex; flex-direction: column; flex: 1; justify-content: flex-start !important; }
+    .projects .p-actions { margin-top: auto; padding-top: 20px; }
+    .projects .shots-badge { top: auto; bottom: 14px; right: 14px; }
+    @media (max-width: 820px) { .projects > .project:last-child:nth-child(odd) { width: 100%; } }
   </style>
 </head>
 <body>
@@ -464,8 +476,8 @@
           <p class="sub">A selection of projects that show what I build, from full stack platforms to AI-powered products.</p>
         </div>
         <div class="projects">
-          <article class="project featured reveal" data-project="sanad">
-            <div class="cover"><img src="sanad/03-pdf-highlight.jpg" alt="Sanad: a cited answer beside the PDF page with the source passage highlighted" loading="lazy"></div>
+          <article class="project reveal" data-project="sanad">
+            <div class="cover"><img src="covers/sanad.jpg" alt="Sanad: a cited answer beside the PDF page with the source passage highlighted" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/sanad" target="_blank" rel="noopener">Sanad</a><small>RAG chatbot with cited answers</small></h3>
@@ -476,8 +488,8 @@
               <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Gemini</span><span class="chip">Hybrid search (vector + BM25)</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span></div>
             </div>
           </article>
-          <article class="project featured reveal" data-project="mawid">
-            <div class="cover"><img src="mawid/03-clinic-desktop-light.jpg" alt="Mawid clinic dashboard: KPI cards, the day agenda by practitioner and the visitor's booking highlighted in yellow" loading="lazy"></div>
+          <article class="project reveal" data-project="mawid">
+            <div class="cover"><img src="covers/mawid.jpg" alt="Mawid clinic dashboard: KPI cards, the day agenda by practitioner and the visitor's booking highlighted in yellow" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/mawid" target="_blank" rel="noopener">Mawid</a><small>AI booking agent + clinic dashboard · 9 pages</small></h3>
@@ -489,7 +501,7 @@
             </div>
           </article>
           <article class="project reveal" data-project="souty">
-            <div class="cover"><img src="voice-ia/landing-dark.jpg" alt="Souty landing page (dark mode)" loading="lazy"></div>
+            <div class="cover"><img src="covers/souty.jpg" alt="Souty landing page (dark mode)" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/voice-ia" target="_blank" rel="noopener">Souty</a><small>Tunisian Voice AI Assistant</small></h3>
@@ -500,7 +512,7 @@
             </div>
           </article>
           <article class="project reveal" data-project="process" style="--d:.1s">
-            <div class="cover"><img src="process/01.jpg" alt="Process Monitoring home page" loading="lazy"></div>
+            <div class="cover"><img src="covers/process.jpg" alt="Process Monitoring home page" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/process-monitoring-app" target="_blank" rel="noopener">Process Monitoring</a><small>Industrial quality control app</small></h3>
@@ -511,7 +523,7 @@
             </div>
           </article>
           <article class="project reveal" data-project="elearning">
-            <div class="cover"><img src="elearning/02-home-hero.jpg" alt="SkillShare Hub e-learning home page" loading="lazy"></div>
+            <div class="cover"><img src="covers/elearning.jpg" alt="SkillShare Hub e-learning home page" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/e-learning" target="_blank" rel="noopener">SoprAHR</a><small>E-learning Platform · Sopra Steria</small></h3>
@@ -522,7 +534,7 @@
             </div>
           </article>
           <article class="project reveal" data-project="moody" style="--d:.1s">
-            <div class="cover"><img src="moody/01-home-hero.jpg" alt="Moody home page" loading="lazy"></div>
+            <div class="cover"><img src="covers/moody.jpg" alt="Moody home page" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/Moody" target="_blank" rel="noopener">Moody</a><small>Mood-based Music Recommendation</small></h3>
@@ -533,7 +545,7 @@
             </div>
           </article>
           <article class="project reveal" data-project="esport">
-            <div class="cover"><img src="e-sport/03-accueil.jpg" alt="e-Sports.tn home page" loading="lazy"></div>
+            <div class="cover"><img src="covers/esport.jpg" alt="e-Sports.tn home page" loading="lazy"></div>
             <div class="p-body">
               <div class="p-top">
                 <h3><a href="https://github.com/Azizrajhii/e-sport" target="_blank" rel="noopener">E-Sport Platform</a><small>Tournament management · ESPRIT PIDEV</small></h3>
@@ -824,6 +836,7 @@
 
     document.querySelectorAll('.project[data-project]').forEach(card => {
       const cfg = PROJECTS[card.dataset.project]; if (!cfg) return;
+      cfg.shots = [`covers/${card.dataset.project}.jpg`, ...cfg.shots]; // Upwork-style cover first
       const title = card.querySelector('h3 a').textContent;
       const code = card.querySelector('h3 a').href;
       const n = cfg.shots.length;
