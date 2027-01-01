@@ -500,6 +500,18 @@
               <div class="chips"><span class="chip">AI agent</span><span class="chip">Function calling</span><span class="chip">Gemini</span><span class="chip">WhatsApp Cloud API</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">React 19</span><span class="chip">TypeScript</span></div>
             </div>
           </article>
+          <article class="project reveal" data-project="listora">
+            <div class="cover"><img src="covers/listora.jpg" alt="Listora search results for brunch in Tunis with open-now badges, filters and a map" loading="lazy"></div>
+            <div class="p-body">
+              <div class="p-top">
+                <h3><a href="https://listora-drab.vercel.app" target="_blank" rel="noopener">Listora</a><small>Business directory + owner and admin dashboards</small></h3>
+                <span class="p-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <p>Find a café, barber or plumber in Tunis by need and neighbourhood, with live "open now", ratings, filters and maps. "Ask Listora" understands requests in English, French or Tunisian Derja. Owners sign up, create listings in a 6-step wizard, upload photos, answer messages and reviews, and see views and clicks; admins approve, verify and moderate.</p>
+              <p style="margin-top:10px">Supabase auth, Postgres with row level security on every table, storage for photos, SEO (sitemap, JSON-LD, share images) and Playwright tests.</p>
+              <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">PostgreSQL + RLS</span><span class="chip">Tailwind</span><span class="chip">Leaflet</span><span class="chip">Gemini</span></div>
+            </div>
+          </article>
           <article class="project reveal" data-project="souty">
             <div class="cover"><img src="covers/souty.jpg" alt="Souty landing page (dark mode)" loading="lazy"></div>
             <div class="p-body">
@@ -818,6 +830,7 @@
     const PROJECTS = {
       'sanad':          { video: 'videos/sanad.mp4', live: 'https://sanad-xa4p.onrender.com', shots: ['03-pdf-highlight', '01-home', '02-answer', '05-mobile', '05b-mobile-viewer', '04-upload', '06-dark', '07-eval-report'].map(n => `sanad/${n}.jpg`) },
       'mawid':          { video: 'videos/mawid.mp4', live: 'https://mawid-nu-one.vercel.app', shots: ['01-home-desktop-light', '02-demo-booked-desktop-light', '03-clinic-desktop-light', '04-agenda-desktop-light', '05-patients-desktop-light', '09-evaluation-desktop-light', '08-how-it-works-desktop-light', '03-clinic-mobile-light', '01-home-desktop-dark'].map(n => `mawid/${n}.jpg`) },
+      'listora':        { video: 'videos/listora.mp4', live: 'https://listora-drab.vercel.app', shots: ['01-home', '02-search', '03-business', '04-ask', '05-map', '06-pricing', 'm1-home', 'm2-business'].map(n => `listora/${n}.jpg`) },
       'souty':          { video: 'videos/souty.mp4', live: 'https://souty-voice-beta.vercel.app', shots: ['landing-dark', 'voice-workspace', 'voice-workspace-conversation', 'conversation-history', 'voice-workspace-dark', 'landing', 'sign-up'].map(n => `voice-ia/${n}.jpg`) },
       'process':        { video: 'videos/process.mp4', live: 'https://process-monitoring-gsi5.onrender.com', shots: ['01','02','03','04','05','06','07','08','09'].map(n => `process/${n}.jpg`) },
       'elearning':      { video: 'videos/elearning.mp4', live: 'https://soprahr-elearning.onrender.com', shots: ['02-home-hero', '04-home-popular-courses', '05-catalog', '07-course-details', '09-lesson-video', '10-quizzes', '11b-quiz-correct', '11d-quiz-results', '12-qa-community', '13-calendar', '14-prof-space', '15-home-dark'].map(n => `elearning/${n}.jpg`) },
