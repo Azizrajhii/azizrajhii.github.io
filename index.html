@@ -844,8 +844,16 @@
       code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>',
     };
     const liveBtn = url => url
-      ? `<a class="p-btn live" href="${url}" target="_blank" rel="noopener"><span class="dot"></span><span class="t">Live Preview</span></a>`
+      ? `<a class="p-btn live" href="${url}" target="_blank" rel="noopener"${/onrender\.com/.test(url) ? ' title="Free hosting: if the demo was asleep, the first load can take up to a minute"' : ''}><span class="dot"></span><span class="t">Live Preview</span></a>`
       : '';
+
+    /* Wake the demos on free hosting (Render sleeps after 15 min idle) as soon as someone opens the portfolio,
+       so they are awake by the time a visitor clicks "Live Preview". */
+    (() => {
+      const wake = [...Object.values(PROJECTS).map(p => p.live).filter(u => /onrender\.com/.test(u)), 'https://moody-api-qagy.onrender.com/'];
+      const ping = () => wake.forEach(u => fetch(u, { mode: 'no-cors', cache: 'no-store' }).catch(() => {}));
+      if ('requestIdleCallback' in window) requestIdleCallback(ping, { timeout: 3000 }); else setTimeout(ping, 1500);
+    })();
 
     document.querySelectorAll('.project[data-project]').forEach(card => {
       const cfg = PROJECTS[card.dataset.project]; if (!cfg) return;
