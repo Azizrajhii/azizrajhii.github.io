@@ -445,7 +445,7 @@
                 <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"/><circle cx="12" cy="10" r="1.5"/></svg></div>
                 <h3>AI-Powered Products</h3>
                 <p>I integrate LLMs, RAG pipelines, AI agents and n8n automations into real apps — voice assistants, smart assessments, recommenders.</p>
-                <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">n8n automation</span><span class="chip">NLP</span><span class="chip">Claude API</span><span class="chip">Gemini</span></div>
+                <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">AI Agents</span><span class="chip">n8n automation</span><span class="chip">Forecasting</span><span class="chip">NLP</span><span class="chip">Claude API</span><span class="chip">Gemini</span></div>
               </div>
             </div>
           </div>
@@ -522,6 +522,18 @@
               <p>Every new email and website enquiry is read by AI: lead, support or spam, a 0-100 score with its reason, budget, service, language and urgency. It drafts a reply in the sender's language (English, French, Arabic or Tunisian Derja) and emails the owner one message with Send and Reject buttons. Nothing leaves the inbox without that click.</p>
               <p style="margin-top:10px">Four n8n workflows with signed one-click links, duplicate and spam filtering, retries, error alerts and a daily summary. Every message, step and run is logged in Supabase and shown live in the dashboard.</p>
               <div class="chips"><span class="chip">n8n</span><span class="chip">AI automation</span><span class="chip">Gemini</span><span class="chip">Gmail</span><span class="chip">Supabase</span><span class="chip">Next.js</span><span class="chip">TypeScript</span></div>
+            </div>
+          </article>
+          <article class="project reveal" data-project="rasid">
+            <div class="cover"><img src="covers/rasid.jpg" alt="Rasid forecast page: daily demand history, a 90-day forecast with its 80% range and calendar events" loading="lazy"></div>
+            <div class="p-body">
+              <div class="p-top">
+                <h3><a href="https://rasid-ow8k.onrender.com" data-private="1" target="_blank" rel="noopener">Rasid</a><small>Sales analytics + demand forecasting</small></h3>
+                <span class="p-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+              </div>
+              <p>A forecasting workspace for a retail chain of 8 stores and 120 products: 90-day forecasts for every store, category and product, with Ramadan, Eid, holidays, paydays and promotions built in. Managers see what will run out and how much to reorder, and can test a price change or a promotion before deciding.</p>
+              <p style="margin-top:10px">Four models (seasonal naive, SARIMA, Prophet, LightGBM) backtested on 135 series over two 12-week windows: 6.5% median error, against 14% for the naive baseline. Elasticities are estimated from the data.</p>
+              <div class="chips"><span class="chip">Forecasting</span><span class="chip">Prophet</span><span class="chip">LightGBM</span><span class="chip">SARIMA</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">Streamlit</span></div>
             </div>
           </article>
           <article class="project reveal" data-project="souty">
@@ -844,6 +856,7 @@
       'mawid':          { video: 'videos/mawid.mp4', live: 'https://mawid-nu-one.vercel.app', shots: ['01-home-desktop-light', '02-demo-booked-desktop-light', '03-clinic-desktop-light', '04-agenda-desktop-light', '05-patients-desktop-light', '09-evaluation-desktop-light', '08-how-it-works-desktop-light', '03-clinic-mobile-light', '01-home-desktop-dark'].map(n => `mawid/${n}.jpg`) },
       'listora':        { video: 'videos/listora.mp4', live: 'https://listora-drab.vercel.app', shots: ['01-home', '02-search', '03-business', '04-ask', '05-map', '06-pricing', 'm1-home', 'm2-business'].map(n => `listora/${n}.jpg`) },
       'relaya':         { video: 'videos/relaya.mp4', live: 'https://relaya-chi.vercel.app', shots: ['01-overview', '03-lead', '04-approvals', '05b-run-open', '08-how', '02-inbox', '06-analytics', '07-settings'].map(n => `relaya/${n}.jpg`) },
+      'rasid':          { video: 'videos/rasid.mp4', live: 'https://rasid-ow8k.onrender.com', shots: ['02-forecast', '01-overview', '05-inventory', '06-what-if', '07-model-report', '03-stores', '04-products', '08-data'].map(n => `rasid/${n}.jpg`) },
       'souty':          { video: 'videos/souty.mp4', live: 'https://souty-voice-beta.vercel.app', shots: ['landing-dark', 'voice-workspace', 'voice-workspace-conversation', 'conversation-history', 'voice-workspace-dark', 'landing', 'sign-up'].map(n => `voice-ia/${n}.jpg`) },
       'process':        { video: 'videos/process.mp4', live: 'https://process-monitoring-gsi5.onrender.com', shots: ['01','02','03','04','05','06','07','08','09'].map(n => `process/${n}.jpg`) },
       'elearning':      { video: 'videos/elearning.mp4', live: 'https://soprahr-elearning.onrender.com', shots: ['02-home-hero', '04-home-popular-courses', '05-catalog', '07-course-details', '09-lesson-video', '10-quizzes', '11b-quiz-correct', '11d-quiz-results', '12-qa-community', '13-calendar', '14-prof-space', '15-home-dark'].map(n => `elearning/${n}.jpg`) },
@@ -878,7 +891,7 @@
       actions.innerHTML = liveBtn(cfg.live)
         + (cfg.video ? `<button class="p-btn" data-video>${ICON.play}Demo video</button>` : '')
         + (n ? `<button class="p-btn" data-open>${ICON.photos}Photos (${n})</button>` : '')
-        + `<a class="p-btn" href="${code}" target="_blank" rel="noopener">${ICON.code}Code</a>`;
+        + (card.querySelector('h3 a').dataset.private ? '' : `<a class="p-btn" href="${code}" target="_blank" rel="noopener">${ICON.code}Code</a>`);
       card.querySelector('.p-body').append(actions);
       if (cfg.video) {
         const play = () => openVideo(title, cfg);
